@@ -1,0 +1,26 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+---
+{% assign f = site.data.facts %}
+<h1>Projects</h1>
+<p class="muted">Each label says how far a project went and whether the code is public. Numbers match my resume.</p>
+
+{% for p in f.projects %}
+<article class="project" id="{{ p.id }}">
+  <h2>{{ p.name }}</h2>
+  <p><span class="label">{{ p.status }}</span> <span class="label">{{ p.code }}</span> <span class="muted">{{ p.dates }}</span></p>
+  <p><strong>Problem.</strong> {{ p.problem }}</p>
+  <p><strong>Result.</strong> {{ p.result }}</p>
+  <p class="muted">{{ p.conditions }}</p>
+  <p class="muted">{{ p.stack }}{% if p.repo and p.repo != "" %} · <a href="{{ p.repo }}">Code</a>{% endif %}{% if p.writeup %} · <a href="{{ p.writeup }}">Write-up</a>{% endif %} · Updated {{ p.updated | date: "%Y-%m-%d" }}</p>
+</article>
+{% endfor %}
+
+<h2 id="open-source">Open-source contributions</h2>
+<ul>
+{% for c in f.contributions %}
+  <li><a href="{{ c.url }}">{{ c.repo }} #{{ c.number }}</a> ({{ c.status }}, {{ c.date }}): {{ c.what }}</li>
+{% endfor %}
+</ul>

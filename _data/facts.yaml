@@ -1,0 +1,171 @@
+# Single source of truth for every public surface (GitHub, LinkedIn, X, Devpost, Hugging Face, site).
+# Source: Master Resume (Google Doc), read 2026-12-07. Every number here must match the resume you send.
+# Blanks: [[FILL: ...]] = you write it. Reeve Masilamani-style tokens = filled from identity.yaml by tools/fill.py.
+# The site reads this file as site.data.facts (fill.py copies it to out/site/_data/facts.yaml).
+
+updated: 2026-12-07
+
+person:
+  name: "Reeve Masilamani"
+  descriptor: "AI / agent engineer"
+  one_liner: "I build LLM systems and prove they work: held-out evals, regression tests in CI, and traces from real use."
+  grad: "June 2027"
+  location: "Sacramento, CA"
+  links:
+    github: "https://github.com/reeve25"
+    linkedin: "https://www.linkedin.com/in/reeve-masilamani-606326222/"
+    x: "https://x.com/ReeveMasilamani"
+    huggingface: "https://huggingface.co/[[HF_HANDLE]]"
+    email: "Reeve2500@gmail.com"
+    site: "https://reeve25.github.io"
+
+education:
+  school: "University of California, Davis"
+  degree: "B.S. Computer Science"
+  gpa: "3.7/4.0"
+  end: "June 2027 (expected)"
+  coursework: "Data Structures, Algorithms, Operating Systems, Computer Networks, Databases, Machine Learning, Computer Security"
+
+# The three proofs the site's home page routes to. Order = order shown.
+proofs:
+  - name: "BriefBot"
+    claim: "Research agent for a university career center: 6 advisors produced 212 briefs in 5 weeks; accuracy on 60 held-out questions rose from 38% to 82%."
+    link: "/projects/#briefbot"   # switch to the write-up URL once it is live
+    link_text: "How it was measured"
+  - name: "NVIDIA garak #2260"
+    claim: "Found and fixed a harness bug where three prompt-injection probes sent 255 of 256 prompts with another prompt's generation settings. Merged with a regression test."
+    link: "https://github.com/NVIDIA/garak/pull/2260"
+    link_text: "The merged PR"
+  - name: "vulnprio"
+    claim: "Ranks container vulnerabilities by exploit likelihood (CISA KEV, EPSS, CVSS): 883 High/Critical findings down to 140 that need action across 4 public images."
+    link: "https://github.com/reeve25/vulnprio"
+    link_text: "Repo and Action"
+
+# status: Shipped | Demoed | Built | Merged | Open, in review | Placed
+# code:   Public repo | Private, write-up only | Private
+projects:
+  - id: briefbot
+    name: "BriefBot"
+    problem: "Career advisors spent about 40 minutes researching each employer brief by hand."
+    result: "6 advisors produced 212 briefs in 5 weeks; median time per brief fell from 40 to 7 minutes; accuracy on 60 held-out questions rose from 38% to 82%."
+    conditions: "Error analysis on a separate 80-question development set; the test set was scored only at the start and the end. Citation judge checked on 150 held-out hand labels: caught 37 of 40 bad citations, passed 104 of 110 good ones."
+    stack: "Python, Claude API, MCP, Postgres, asyncio, OpenTelemetry, Airflow"
+    dates: "Jan 2026 – Mar 2026"
+    status: "Shipped"
+    code: "Private, write-up only"
+    repo: ""
+    updated: 2026-12-07
+  - id: quote-leveler
+    name: "Quote Leveler"
+    problem: "Small businesses compare supplier quotes that arrive as PDFs in different layouts, and miss terms buried in them."
+    result: "Demoed on 60 past quotes from 5 small businesses: field extraction matched hand checks 95% of the time; side-by-side comparison fell from about 90 to 30 minutes per bid; flagged freight and fuel surcharges worth $6,300 across those quotes."
+    conditions: "Every extracted figure is reviewed by a person before it enters a comparison. 191 tests plus Playwright end-to-end; a 40-case prompt-injection suite runs in CI."
+    stack: "Python, FastAPI, Docling, Claude, React, TypeScript"
+    dates: "Oct 2026 – Nov 2026"
+    status: "Demoed"
+    code: "Private"
+    repo: ""
+    updated: 2026-12-07
+  - id: vulnprio
+    name: "vulnprio"
+    problem: "Container scans return hundreds of High/Critical CVEs; CVSS alone does not say which are being exploited."
+    result: "883 High/Critical findings ranked down to 140 that need action across 4 public images. Load test on AWS: 0 errors in 343 requests, read p95 at or below 121 ms."
+    conditions: "Ranking uses CISA KEV, EPSS and CVSS. 61 unit tests and 2 LocalStack integration tests. Published Oct 2026 as a GitHub Action that comments ranked findings on pull requests; 18 repositories have installed it."
+    stack: "Python, FastAPI, AWS (Lambda, API Gateway, DynamoDB, S3), Terraform, GitHub Actions"
+    dates: "Sep 2026"
+    status: "Shipped"
+    code: "Public repo"
+    repo: "https://github.com/reeve25/vulnprio"
+    updated: 2026-12-07
+  - id: civic-eval
+    name: "civic-eval"
+    problem: "A government-services AI assistant must cite state law correctly, resist prompt injection, keep PII private and not over-refuse."
+    result: "63 scenarios, 3 models × 3 runs with cost tracking (2026-09-30): gpt-5.4-mini 98% (185 of 189 runs, $0.077), gpt-5.4 97% ($0.293; leaked its canary in 3 of 3 runs), gpt-5.4-nano 83%."
+    conditions: "Gold facts cite Massachusetts General Laws, federal SNAP rules and mass.gov, each with a checked date. Triage showed 20 of 63 failed runs were scorer errors, not model errors. Costs are per 189 runs."
+    stack: "Python, LLM evaluation"
+    dates: "Apr 2026"
+    status: "Built"
+    code: "Public repo"
+    repo: "https://github.com/reeve25/civic-eval"
+    updated: 2026-12-07
+  - id: feelink
+    name: "FeelInk (Capital Hacks 5.0, 3rd place, Health + Accessibility)"
+    problem: "A blind student cannot see what a tutor draws during a live lesson."
+    result: "A tutor draws on a laptop; the student feels the drawing as vibration on an ordinary Android phone and hears its labels spoken. Tested end to end on a Pixel 8."
+    conditions: "Built with one teammate in a weekend; 37 tactile and 45 stage unit tests in CI. Not yet tried by a blind student or a teacher."
+    stack: "Python (standard library relay), JavaScript, Server-Sent Events, Android Chrome"
+    dates: "2026"
+    status: "Placed"
+    code: "Public repo"
+    repo: "https://github.com/reeve25/capital-hacks-5"
+    updated: 2026-12-07
+  - id: hack-the-harvest
+    name: "Hack the Harvest 2026 (3rd place)"
+    problem: "Tell silage corn from grain corn from satellite imagery."
+    result: "Fine-tuned Presto on Sentinel-2 and Landsat imagery; trained on 2017–2020 and classified 41 of 44 held-out 2021–2023 field-years."
+    conditions: "Wrote 55 of the team's 62 commits, including a validation report that scored every model against a 5-feature baseline and re-tested unchanged on 2,245 Québec field-years."
+    stack: "Python, Presto, Sentinel-2, Landsat"
+    dates: "2026"
+    status: "Placed"
+    code: "Public repo"
+    repo: "https://github.com/devarchith/Hack-the-harvest-"
+    updated: 2026-12-07
+  - id: fantasyfootball
+    name: "FantasyFootball"
+    problem: "Weekly player projections that hold up on future weeks, not just past ones."
+    result: "XGBoost projection model evaluated on 25,903 player-weeks with walk-forward validation: MAE 4.71."
+    conditions: "Ablations removed features that did not reduce error; 235 tests."
+    stack: "Python, XGBoost"
+    dates: "2026"
+    status: "Built"
+    code: "Public repo"
+    repo: "https://github.com/reeve25/FantasyFootball"
+    updated: 2026-12-07
+  - id: ai-dev-setup
+    name: "ai-dev-setup"
+    problem: "Coding-agent setups on Windows waste context on tool definitions nobody uses."
+    result: "One configuration change cut the per-request prompt from 42.5k to 26.4k tokens (38%)."
+    conditions: "Includes a guide to MCP internals and tool-definition cost."
+    stack: "Claude Code, Codex, MCP"
+    dates: "2026"
+    status: "Built"
+    code: "Public repo"
+    repo: "https://github.com/reeve25/ai-dev-setup"
+    updated: 2026-12-07
+
+contributions:
+  - repo: "NVIDIA/garak"
+    number: 2260
+    status: "merged"
+    date: "Oct 2026"
+    what: "Three prompt-injection probes sent 255 of 256 prompts with another prompt's generation settings, a systemic bug in the scanner's core test harness; fix plus regression test (issue #2259)."
+    url: "https://github.com/NVIDIA/garak/pull/2260"
+  - repo: "NVIDIA/garak"
+    number: 2258
+    status: "open, in review"
+    date: "Oct 2026"
+    what: "Detectors that scored zero outputs were graded DEFCON 1 in the report digest; fix plus regression test (issue #2251)."
+    url: "https://github.com/NVIDIA/garak/pull/2258"
+  - repo: "NVIDIA/garak"
+    number: 2450
+    status: "open, in review"
+    date: "Nov 2026"
+    what: "dan.MarkdownLink never matched real image markdown; fix to the detector."
+    url: "https://github.com/NVIDIA/garak/pull/2450"
+  - repo: "UKGovernmentBEIS/inspect_ai"
+    number: 6438
+    status: "issue, open"
+    date: "Nov 2026"
+    what: "Dict reducers counted None as a vote."
+    url: "https://github.com/UKGovernmentBEIS/inspect_ai/issues/6438"
+  - repo: "openai/openai-agents-python"
+    number: 5670
+    status: "issue, closed"
+    date: "Nov 2026"
+    what: "OpenAIConversationsSession.get_items() and pop_item() returned the wrong type."
+    url: "https://github.com/openai/openai-agents-python/issues/5670"
+
+awards:
+  - "Hack the Harvest 2026, 3rd place"
+  - "Capital Hacks 5.0 (2026), 3rd place, Health + Accessibility"
+  - "HackDavis 2024, 4th in Best AI/ML"

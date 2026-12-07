@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+{% feed_meta %}
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+{% assign f = site.data.facts %}
+{% assign resume = site.static_files | where: "path", "/resume.pdf" | first %}
+<header>
+  <a class="name" href="{{ '/' | relative_url }}">{{ f.person.name }}</a>
+  <nav>
+    <a href="{{ '/projects/' | relative_url }}">Projects</a>
+    {% if site.posts.size > 0 %}<a href="{{ '/writing/' | relative_url }}">Writing</a>{% endif %}
+    {% if resume %}<a href="{{ '/resume.pdf' | relative_url }}">Resume</a>{% endif %}
+  </nav>
+</header>
+<main>
+{{ content }}
+</main>
+<footer>
+  <p>Last updated {{ page.last_updated | default: f.updated | date: "%B %-d, %Y" }}</p>
+  <p><a href="{{ f.person.links.github }}">GitHub</a> · <a href="{{ f.person.links.linkedin }}">LinkedIn</a> · <a href="mailto:{{ f.person.links.email }}">{{ f.person.links.email }}</a>{% if site.posts.size > 0 %} · <a href="{{ '/writing/feed.xml' | relative_url }}">Feed</a>{% endif %}</p>
+</footer>
+</body>
+</html>
