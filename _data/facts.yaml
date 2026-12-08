@@ -1,6 +1,6 @@
 # Single source of truth for every public surface (GitHub, LinkedIn, X, Devpost, Hugging Face, site).
 # Source: Master Resume (Google Doc), read 2026-12-07. Every number here must match the resume you send.
-# Blanks: [[FILL: ...]] = you write it. Reeve Masilamani-style tokens = filled from identity.yaml by tools/fill.py.
+# Blanks are FILL or CONFIRM markers in double square brackets; identity tokens (name, handle, links) are filled from identity.yaml by tools/fill.py.
 # The site reads this file as site.data.facts (fill.py copies it to out/site/_data/facts.yaml).
 
 updated: 2026-12-07
@@ -15,7 +15,7 @@ person:
     github: "https://github.com/reeve25"
     linkedin: "https://www.linkedin.com/in/reeve-masilamani-606326222/"
     x: "https://x.com/ReeveMasilamani"
-    huggingface: "https://huggingface.co/[[HF_HANDLE]]"
+    huggingface: "https://huggingface.co/Reeve2500"
     email: "Reeve2500@gmail.com"
     site: "https://reeve25.github.io"
 
@@ -33,7 +33,7 @@ proofs:
     link: "/projects/#briefbot"   # switch to the write-up URL once it is live
     link_text: "How it was measured"
   - name: "NVIDIA garak #2260"
-    claim: "Found and fixed a harness bug where three prompt-injection probes sent 255 of 256 prompts with another prompt's generation settings. Merged with a regression test."
+    claim: "Found and fixed a bug where three prompt-injection probes sent 255 of 256 prompts with another prompt's generation settings. Merged with a regression test."
     link: "https://github.com/NVIDIA/garak/pull/2260"
     link_text: "The merged PR"
   - name: "vulnprio"
@@ -69,7 +69,7 @@ projects:
   - id: vulnprio
     name: "vulnprio"
     problem: "Container scans return hundreds of High/Critical CVEs; CVSS alone does not say which are being exploited."
-    result: "883 High/Critical findings ranked down to 140 that need action across 4 public images. Load test on AWS: 0 errors in 343 requests, read p95 at or below 121 ms."
+    result: "883 High/Critical findings ranked down to 140 that need action across 4 public images. Latency check on AWS: 0 errors in 343 requests, read p95 at or below 121 ms."
     conditions: "Ranking uses CISA KEV, EPSS and CVSS. 61 unit tests and 2 LocalStack integration tests. Published Oct 2026 as a GitHub Action that comments ranked findings on pull requests; 18 repositories have installed it."
     stack: "Python, FastAPI, AWS (Lambda, API Gateway, DynamoDB, S3), Terraform, GitHub Actions"
     dates: "Sep 2026"
@@ -138,7 +138,7 @@ contributions:
     number: 2260
     status: "merged"
     date: "Oct 2026"
-    what: "Three prompt-injection probes sent 255 of 256 prompts with another prompt's generation settings, a systemic bug in the scanner's core test harness; fix plus regression test (issue #2259)."
+    what: "Three prompt-injection probes sent 255 of 256 prompts with another prompt's generation settings, a systemic bug in the prompt loader the three probes share; fix plus regression test (issue #2259)."
     url: "https://github.com/NVIDIA/garak/pull/2260"
   - repo: "NVIDIA/garak"
     number: 2258
