@@ -7,7 +7,7 @@ updated: 2026-12-07
 
 person:
   name: "Reeve Masilamani"
-  descriptor: "AI / agent engineer"
+  descriptor: "Software engineer, AI"
   one_liner: "I build LLM systems and prove they work: held-out evals, regression tests in CI, and traces from real use."
   grad: "June 2027"
   location: "Sacramento, CA"
