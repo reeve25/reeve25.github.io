@@ -70,7 +70,7 @@ projects:
     name: "vulnprio"
     problem: "Container scans return hundreds of High/Critical CVEs; CVSS alone does not say which are being exploited."
     result: "883 High/Critical findings ranked down to 140 that need action across 4 public images. Latency check on AWS: 0 errors in 343 requests, read p95 at or below 121 ms."
-    conditions: "Ranking uses CISA KEV, EPSS and CVSS. 61 unit tests and 2 LocalStack integration tests. Published Oct 2026 as a GitHub Action that comments ranked findings on pull requests; 18 repositories have installed it."
+    conditions: "Ranking uses CISA KEV, EPSS and CVSS. 61 unit tests and 2 LocalStack integration tests."
     stack: "Python, FastAPI, AWS (Lambda, API Gateway, DynamoDB, S3), Terraform, GitHub Actions"
     dates: "Sep 2026"
     status: "Shipped"
